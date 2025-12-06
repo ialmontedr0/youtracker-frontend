@@ -1,0 +1,81 @@
+/* src/styles/session.css */
+
+.session-page {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 16px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  padding: 16px;
+  margin-top: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.start-session-form, .manual-superchat-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.form-row label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.form-row input {
+  padding: 8px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.form-actions {
+  margin-top: 12px;
+}
+
+.form-actions button {
+  background: #2b6cb0;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.form-actions button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  margin-top: 12px;
+  color: red;
+}
+
+.session-totals table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.session-totals th, .session-totals td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #f4f4f4;
+}
+
+.session-totals th {
+  background: #fafafa;
+  text-align: left;
+  font-weight: 600;
+}

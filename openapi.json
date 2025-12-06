@@ -1,0 +1,527 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "YouTracker", "version": "0.1.0" },
+  "paths": {
+    "/api/sessions/start": {
+      "post": {
+        "tags": ["YouTracker API"],
+        "summary": "Start tracking a YouTube live (starts polling)",
+        "operationId": "start_session_api_sessions_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/StartSessionIn" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Start Session Api Sessions Start Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}/stop": {
+      "post": {
+        "tags": ["YouTracker API"],
+        "summary": "Stop polling a session",
+        "operationId": "stop_api_sessions__session_id__stop_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/active": {
+      "get": {
+        "tags": ["YouTracker API"],
+        "summary": "List active in-memory pollers",
+        "operationId": "active_pollers_api_sessions_active_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}": {
+      "get": {
+        "tags": ["YouTracker API"],
+        "summary": "Get session document",
+        "operationId": "get_session_endpoint_api_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/participants": {
+      "post": {
+        "tags": ["YouTracker API"],
+        "summary": "Create participant",
+        "operationId": "create_participant_endpoint_api_participants_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ParticipantIn" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["YouTracker API"],
+        "summary": "List participants",
+        "operationId": "list_participants_api_participants_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Skip"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ParticipantOut" },
+                  "title": "Response List Participants Api Participants Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/participants/{participant_id}": {
+      "get": {
+        "tags": ["YouTracker API"],
+        "summary": "Obtener participante por su ID",
+        "operationId": "get_participant_api_participants__participant_id__get",
+        "parameters": [
+          {
+            "name": "participant_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Participant Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ParticipantOut" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["YouTracker API"],
+        "summary": "Actualiza un participante",
+        "operationId": "update_participant_api_participants__participant_id__patch",
+        "parameters": [
+          {
+            "name": "participant_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Participant Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ParticipantUpdateIn" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}/distribute": {
+      "post": {
+        "tags": ["YouTracker API"],
+        "summary": "Distribute unmatched messages equally among participants",
+        "operationId": "distribute_api_sessions__session_id__distribute_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}/totals": {
+      "get": {
+        "tags": ["YouTracker API"],
+        "summary": "Get session totals and participants",
+        "operationId": "get_totals_api_sessions__session_id__totals_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}/messages/manual": {
+      "post": {
+        "tags": ["YouTracker API"],
+        "summary": "Registrar un superchat manual para pruebas",
+        "operationId": "manual_superchat_api_sessions__session_id__messages_manual_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ManualSuperchatIn" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": { "$ref": "#/components/schemas/ValidationError" },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ManualSuperchatIn": {
+        "properties": {
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount",
+            "description": "Monto en la moneda original (ejemplo: 5.5)"
+          },
+          "currency": {
+            "type": "string",
+            "maxLength": 10,
+            "minLength": 3,
+            "title": "Currency",
+            "description": "Código de moneda ISO (ejemplo: 'USD')"
+          },
+          "display_message": {
+            "type": "string",
+            "title": "Display Message",
+            "description": "Texto del superchat tal como aparece en el chat (ejemplo: 'Para Juan Perez! 🔥')"
+          },
+          "display_name": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Display Name",
+            "description": "Nombre visible del autor (opcional)"
+          },
+          "author_channel_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Author Channel Id",
+            "description": "ID del canal autor (opcional)"
+          },
+          "message_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Message Id",
+            "description": "ID del mensaje (opcional)"
+          }
+        },
+        "type": "object",
+        "required": ["amount", "currency", "display_message"],
+        "title": "ManualSuperchatIn"
+      },
+      "ParticipantIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Participant name",
+            "example": "Juan Perez"
+          },
+          "nicknames": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Nicknames",
+            "example": ["juan", "jp"]
+          },
+          "emojis": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Emojis",
+            "example": ["🔥", "❤️"]
+          }
+        },
+        "type": "object",
+        "required": ["name"],
+        "title": "ParticipantIn"
+      },
+      "ParticipantOut": {
+        "properties": {
+          "name": { "type": "string", "title": "Name" },
+          "nicknames": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Nicknames"
+          },
+          "emojis": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Emojis"
+          },
+          "total_points": { "type": "number", "title": "Total Points" },
+          "is_active": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "title": "Is Active",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": ["name", "nicknames", "emojis", "total_points"],
+        "title": "ParticipantOut"
+      },
+      "ParticipantUpdateIn": {
+        "properties": {
+          "name": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Name"
+          },
+          "nicknames": {
+            "anyOf": [
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
+            ],
+            "title": "Nicknames"
+          },
+          "emojis": {
+            "anyOf": [
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
+            ],
+            "title": "Emojis"
+          },
+          "is_active": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "title": "Is Active"
+          }
+        },
+        "type": "object",
+        "title": "ParticipantUpdateIn"
+      },
+      "StartSessionIn": {
+        "properties": {
+          "youtube_url": {
+            "type": "string",
+            "title": "YouTube Video URL or id",
+            "example": "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"
+          }
+        },
+        "type": "object",
+        "required": ["youtube_url"],
+        "title": "StartSessionIn"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": { "type": "string", "title": "Message" },
+          "type": { "type": "string", "title": "Error Type" }
+        },
+        "type": "object",
+        "required": ["loc", "msg", "type"],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
